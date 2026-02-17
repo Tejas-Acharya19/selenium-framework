@@ -3,10 +3,10 @@ from selenium.webdriver.common.action_chains import ActionChains
 
 class DashboardPage:
     def __init__(self, driver):
-        self.driver = driver
 
     def go_to_pim(self):
         pim_menu = self.driver.find_element(By.XPATH, "//span[text()='PIM']")
+        self.driver = driver
         ActionChains(self.driver).move_to_element(pim_menu).click().perform()
 
     def logout(self):
